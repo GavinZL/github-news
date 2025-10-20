@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.log
+data/*.db
+data/*.db-*
+output/*.html
+output/archive/*
+.DS_Store
+coverage/
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

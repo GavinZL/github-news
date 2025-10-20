@@ -1,0 +1,8 @@
+{
+  "logging": {
+    "level": "debug"
+  },
+  "scraping": {
+    "requestDelay": 500
+  }
+}

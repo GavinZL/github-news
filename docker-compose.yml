@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  github-news:
+    build: .
+    container_name: github-news
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Shanghai
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./logs:/app/logs
+    networks:
+      - github-news-network
+
+networks:
+  github-news-network:
+    driver: bridge

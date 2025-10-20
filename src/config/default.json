@@ -1,0 +1,49 @@
+{
+  "scraping": {
+    "source": "github-trending",
+    "timeRange": "daily",
+    "maxProjects": 25,
+    "languages": ["all"],
+    "concurrency": 5,
+    "requestDelay": 1000,
+    "timeout": 30000,
+    "retryTimes": 3,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  },
+  "output": {
+    "path": "./output",
+    "fileNamePattern": "trending-{date}.html",
+    "enableArchive": true,
+    "archivePath": "./output/archive"
+  },
+  "schedule": {
+    "dailyCollection": "0 8 * * *",
+    "weeklyCollection": "0 9 * * 1",
+    "dailyGenerate": "0 9 * * *",
+    "weeklyGenerate": "0 10 * * 1",
+    "dataCleanup": "0 2 1 * *",
+    "timezone": "Asia/Shanghai"
+  },
+  "storage": {
+    "type": "sqlite",
+    "path": "./data/github-news.db",
+    "historyRetentionDays": 90,
+    "backupEnabled": true,
+    "backupSchedule": "0 3 * * 0"
+  },
+  "analysis": {
+    "weights": {
+      "growthRate": 0.4,
+      "totalStars": 0.2,
+      "forkRate": 0.15,
+      "activeness": 0.15,
+      "contributors": 0.1
+    },
+    "minStarsThreshold": 10
+  },
+  "logging": {
+    "level": "info",
+    "directory": "./logs",
+    "maxFiles": 30
+  }
+}
